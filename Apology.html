@@ -1,0 +1,425 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sorry ❤️‍🩹 My Infinity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f172a;   /* deep navy */
+      --bg2: #0b2545;   /* darker blue */
+      --card: rgba(255,255,255,0.06);
+      --accent: #ff6b6b; /* soft red */
+      --muted: rgba(255,255,255,0.75);
+      --glass: rgba(255,255,255,0.04);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,107,0.06), transparent),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color: white;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+      overflow: hidden; /* Hide scrollbar for heart animation */
+    }
+
+    .stage{
+      max-width:920px;
+      width:100%;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+
+    @media (max-width:880px){
+      .stage{ grid-template-columns: 1fr; padding:16px; }
+      .left { display: none; } /* Hide context panel on smaller screens for focus */
+    }
+
+    /* Decorative panel (left) - Modified for less importance */
+    .left {
+      padding:28px;
+      border-radius:16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      min-height:300px;
+    }
+
+    .title {
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:12px;
+    }
+
+    .emoji {
+      background:linear-gradient(45deg,#fff 0%, #ffd1d1 100%);
+      color: #6b0b0b;
+      width:64px;
+      height:64px;
+      border-radius:14px;
+      display:inline-grid;
+      place-items:center;
+      font-size:28px;
+      transform:rotate(-8deg);
+      box-shadow: 0 8px 30px rgba(11,18,40,0.6);
+    }
+
+    h1{
+      margin:0;
+      font-size:26px;
+      font-weight:700;
+      letter-spacing:-0.02em;
+    }
+
+    p.lead{
+      margin:14px 0 18px 0;
+      color:var(--muted);
+      line-height:1.45;
+      font-weight:400;
+    }
+
+    /* right column - aesthetic boxed apology (Slider Container) */
+    .right {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position: relative; /* For the slider and heart animation */
+    }
+
+    .sorry-box{
+      width:100%;
+      max-width:380px;
+      padding:26px;
+      border-radius:18px;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.06);
+      text-align:center;
+      box-shadow: 0 18px 50px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      transform-origin:center;
+      animation: pulse 6s ease-in-out infinite;
+      min-height: 250px; /* Ensure space for content */
+    }
+
+    .sorry-title{
+      font-size:20px;
+      margin:0 0 8px 0;
+      font-weight:800;
+      letter-spacing:-0.02em;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .sorry-heart{
+      display:inline-grid;
+      place-items:center;
+      background: linear-gradient(180deg,#fff,#ffd7d7);
+      color:#8b0b0b;
+      border-radius:10px;
+      width:44px;
+      height:44px;
+      font-size:20px;
+      transform:rotate(-6deg);
+      box-shadow: 0 6px 18px rgba(11,18,40,0.6);
+    }
+
+    .sorry-message{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:15px;
+      min-height: 80px; /* Consistent height for slides */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .message-highlight {
+      font-size: 1.2em;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+
+    /* Button Styling */
+    .btn-row{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      background:transparent;
+      color:white;
+      border:1px solid rgba(255,255,255,0.08);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      letter-spacing:0.01em;
+      transition: all .18s ease;
+    }
+
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{
+      background: linear-gradient(90deg,#ff6b6b,#ff8f8f);
+      border: none;
+      color:#2b0202;
+      box-shadow: 0 8px 22px rgba(255,107,107,0.12), inset 0 -1px 0 rgba(255,255,255,0.12);
+    }
+
+    .btn-ghost{
+      background:transparent;
+      color:var(--muted);
+    }
+
+    /* Slider Specific Styles */
+    .slider-container {
+        width: 100%;
+        overflow: hidden;
+    }
+    .slider-stage {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
+    .slide {
+        min-width: 100%;
+        box-sizing: border-box;
+    }
+    .dot-navigation {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: rgba(255,255,255,0.3);
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .dot.active {
+        background-color: var(--accent);
+    }
+
+    /* Floating Heart Animation */
+    @keyframes heart-float {
+        0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.8; }
+        100% { transform: translateY(-500px) rotate(30deg) scale(1.5); opacity: 0; }
+    }
+    .heart-anim {
+        position: absolute;
+        color: var(--accent);
+        font-size: 20px;
+        pointer-events: none;
+        animation: heart-float 6s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes pulse {
+      0%{ transform: scale(.98); }
+      50%{ transform: scale(1.02); }
+      100%{ transform: scale(.98); }
+    }
+
+
+  </style>
+</head>
+<body>
+  <main class="stage" role="main" aria-labelledby="page-title">
+<section class="left" aria-label="Apology context">
+  <div class="title">
+    <div class="emoji" aria-hidden="true">💔</div>
+    <div>
+      <h1 id="page-title">My Sincere Apology</h1>
+      <p class="lead">Sometimes, words fail. I used this card to express how truly sorry I am, and how much you mean to me.</p>
+    </div>
+  </div>
+
+  <div class="card" role="region" aria-live="polite" aria-atomic="true">
+    <div class="apology-text">
+      <strong>The Mistake:</strong>
+      <div class="small" id="long-text">I realise I made a mistake and I understand how that affected you. I'm truly sorry for my words and actions. I promise to listen, make things right, and learn from this.</div>
+
+      <div style="height:8px"></div>
+
+      <strong>The Promise:</strong>
+      <div class="small" id="promise-text">You're my paradise. I will cherish you and our connection always. I love you till infinity.</div>
+    </div>
+  </div>
+</section>
+
+<aside class="right" aria-label="Aesthetic apology card">
+  <div class="sorry-box" role="dialog" aria-modal="false" aria-label="Apology card">
+    <div class="slider-container">
+        <div class="slider-stage" id="slider-stage">
+
+            <div class="slide">
+                <div class="sorry-title">
+                    <div class="sorry-heart" aria-hidden="true">❤️‍🩹</div>
+                    I'M SO SORRY
+                </div>
+                <p class="sorry-message">
+                    I messed up. I never wanted to hurt you, and I understand the pain I've caused.
+                    <br><br>
+                    Please give me a chance to show you I've learned from this.
+                </p>
+            </div>
+
+            <div class="slide">
+                <div class="sorry-title">
+                    <div class="sorry-heart" aria-hidden="true">🎶</div>
+                    Infinity
+                </div>
+                <p class="sorry-message">
+                    <span class="message-highlight">
+                        'Cause you're the reason I believe in love.
+                        <br>
+                        You're my paradise.
+                    </span>
+                </p>
+                <p class="note" style="margin-top: 20px;">
+                    (Playing: Infinity by Jaymes Young)
+                </p>
+            </div>
+
+            <div class="slide">
+                <div class="sorry-title">
+                    <div class="sorry-heart" aria-hidden="true">♾️</div>
+                    My Promise
+                </div>
+                <p class="sorry-message">
+                    <span class="message-highlight">
+                        I love you till infinity.
+                    </span>
+                    <br><br>
+                    Can we talk when you're ready?
+                </p>
+
+                <div class="btn-row">
+                    <a href="#" id="download-link" download="My_Apology_To_You.html" class="btn btn-primary">
+                        <span id="download-text">Download This Card</span>
+                    </a>
+                </div>
+                <p class="note">
+                    (This button lets you keep a copy of this page!)
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="dot-navigation" id="dot-navigation">
+        <div class="dot active" data-slide="0"></div>
+        <div class="dot" data-slide="1"></div>
+        <div class="dot" data-slide="2"></div>
+    </div>
+  </div>
+</aside>
+
+  </main>
+  <script>
+    const sliderStage = document.getElementById('slider-stage');
+    const dotNavigation = document.getElementById('dot-navigation');
+    const slides = document.querySelectorAll('.slide');
+    const downloadLink = document.getElementById('download-link');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    // --- Slider Logic ---
+    function updateSlider() {
+      const offset = -currentSlide * 100;
+      sliderStage.style.transform = `translateX(${offset}%)`;
+
+      document.querySelectorAll('.dot').forEach((dot, index) => {
+        dot.classList.remove('active');
+        if (index === currentSlide) {
+          dot.classList.add('active');
+        }
+      });
+    }
+
+    dotNavigation.addEventListener('click', (e) => {
+      if (e.target.classList.contains('dot')) {
+        currentSlide = parseInt(e.target.dataset.slide);
+        updateSlider();
+      }
+    });
+
+    // Auto-advance slider (optional, makes it more 'cinematic')
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSlider();
+    }, 6000); // Change slide every 6 seconds
+
+
+    // --- Heart Animation Logic ---
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-anim');
+      heart.textContent = '❤️'; // Unicode heart symbol
+
+      // Random initial position (x-axis)
+      const x = Math.random() * 100;
+      const size = Math.random() * 20 + 10; // 10px to 30px
+      const duration = Math.random() * 4 + 4; // 4s to 8s
+
+      heart.style.left = `${x}%`;
+      heart.style.fontSize = `${size}px`;
+      heart.style.animationDuration = `${duration}s`;
+      heart.style.bottom = '-50px'; // Start off-screen
+
+      document.body.appendChild(heart);
+
+      // Remove heart after animation to clean up the DOM
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    // Generate a new heart every 500ms
+    setInterval(createHeart, 500);
+
+
+    // --- Download Logic ---
+    // This creates a downloadable file of the *entire HTML content*
+    downloadLink.addEventListener('click', () => {
+        const htmlContent = document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        downloadLink.href = url;
+
+        // Clean up the URL object after a short delay
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 100);
+    });
+
+    // Initial update
+    updateSlider();
+
+  </script>
+</body>
+</html>
